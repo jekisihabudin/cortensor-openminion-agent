@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+output/
+.openminion/
+# Local reference checkouts of the OpenMinion repos (not part of the submission).
+sdk/
+app-template/
+examples/
