@@ -17,6 +17,13 @@ python main.py "Perkembangan Solana meme coin 2026"
 # JSON: output/brief-perkembangan-solana-meme-coin-2026.json
 ```
 
+## Demo video
+
+[demo/demo-video.mp4](demo/demo-video.mp4) — 86 seconds, 1280×720.
+Shows the agent, the run command, and the verified brief with its sources.
+The video never shows an API key (the command is shown with
+`GEMINI_API_KEY=***`).
+
 ## Setup
 
 ```bash
@@ -96,9 +103,10 @@ On this VM also set `NO_PROXY=localhost,127.0.0.1` **and**
 `no_proxy=localhost,127.0.0.1` — the default entries containing `[::1]`
 break httpx URL parsing (`Invalid port: ':1]'`).
 
-Next steps: repo creation (`cortensor-openminion-agent` on GitHub),
-a 1–5 min demo video of a successful run, and the submission PR (the
-dedicated Hackathon #5 submission-repo URL has not been published yet).
+Next steps: the submission PR (the dedicated Hackathon #5 submission-repo
+URL has not been published yet). The repo is public at
+https://github.com/jekisihabudin/cortensor-openminion-agent and the
+1–5 min demo video is in `demo/demo-video.mp4`.
 
 ## License
 
