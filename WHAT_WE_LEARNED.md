@@ -39,7 +39,7 @@ always reliably. Hybrid (native + text fallback) is the safe default for
 a first agent; the docs only show it inside one example config instead of
 calling it out in Getting Started.
 
-## 6. A user tool name can silently collide with a built-in model-tool id
+## 5. A user tool name can silently collide with a built-in model-tool id
 
 Our first search tool was named `web_search`. The SDK's built-in
 model-tool catalog contains `web.search`, and the tool-name
@@ -53,7 +53,7 @@ loop. Activate it before use." Renaming the tools to `search_web` /
 model-tool id, or the loop should fall back to the user tool when the
 canonical id is not among the exposed tools.
 
-## 5. Search is a missing built-in
+## 6. Search is a missing built-in
 
 A research agent needs web search, but the SDK ships no keyless search
 tool, so every builder re-implements scraping against a search engine

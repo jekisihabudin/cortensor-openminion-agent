@@ -24,7 +24,10 @@ model turn was blocked (see README status).
   cleaned page text. No API keys, no paid services. Both now return
   `{"data": ..., "retrieved_at": ...}` so the freshness verifier sees
   dated evidence, and record every URL they return
-  (`recorded_urls()`), which the brief uses as its citations.
+  (`recorded_urls()`; pages actually opened are tracked separately in
+  `fetched_urls()` and cited first), which the brief uses as its
+  citations. `fetch_url` refuses non-public hosts, including
+  hostnames that resolve to a private address.
 - **Structured output (`output_type` + pydantic `Brief`)** — schema
   defined; the raw-text fallback (`_brief_from_raw_text`) is the path
   actually exercised in the verified run, because the model returns
@@ -41,6 +44,15 @@ model turn was blocked (see README status).
   `Agent(config_path=...)`.
 
 ## Configured, not yet proven live
+
+- **Default keyless endpoint (`agents.json`, Pollinations)** — config
+  loads, but no live model turn has completed through it from this VM
+  (egress proxy denied the SDK's POST; see below). Do not claim it as
+  verified; the verified run used `agents-gemini.json`.
+- **OpenRouter / Ollama alternatives** — documented in the README,
+  not exercised live.
+- **Cortensor Portal / Router** — not tested (needs a
+  `CORTENSOR_API_KEY`).
 
 ## What did not work
 

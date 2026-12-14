@@ -1,9 +1,25 @@
+# Secrets — never commit a filled-in env file
+.env
+.env.*
+!.env.example
+
 .venv/
 __pycache__/
 *.pyc
-output/
 .openminion/
 # Local reference checkouts of the OpenMinion repos (not part of the submission).
 sdk/
 app-template/
 examples/
+# Generated briefs, except the verified 9 Dec run the README points to.
+output/*
+!output/brief-perkembangan-solana-meme-coin-2026.md
+!output/brief-perkembangan-solana-meme-coin-2026.json
+# Silent demo videos + production artefacts. Only the narrated video ships.
+demo/demo-video.mp4
+demo/demo-video-en.mp4
+demo/frames/
+demo/frames-en/
+demo/narration-en.mp3
+demo/make_frames.py
+demo/make_frames_en.py

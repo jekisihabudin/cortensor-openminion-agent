@@ -10,8 +10,9 @@ web, opens the most relevant pages, and returns one **cited research
 brief** as Markdown + JSON.
 
 ```bash
-python main.py "Perkembangan Solana meme coin 2026"
-# Title: ...
+# Verified run (9 Dec 2026) used the included Gemini free-tier config:
+GEMINI_API_KEY=... python main.py "Perkembangan Solana meme coin 2026" --config agents-gemini.json
+# Title: Perkembangan Solana meme coin 2026
 # Sources: 5
 # Markdown: output/brief-perkembangan-solana-meme-coin-2026.md
 # JSON: output/brief-perkembangan-solana-meme-coin-2026.json
@@ -19,7 +20,7 @@ python main.py "Perkembangan Solana meme coin 2026"
 
 ## Demo video
 
-[demo/demo-video.mp4](demo/demo-video.mp4) — 86 seconds, 1280×720.
+[demo/demo-video-en-narrated.mp4](demo/demo-video-en-narrated.mp4) — 75.6 seconds, 1280×720, English narration with subtitles.
 Shows the agent, the run command, and the verified brief with its sources.
 The video never shows an API key (the command is shown with
 `GEMINI_API_KEY=***`).
@@ -32,20 +33,50 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-No API key is needed for the default model. The agent is configured in
-`agents.json` to use a free, keyless OpenAI-compatible endpoint
-(Pollinations, model `openai` — served as gpt-oss-20b). The SDK requires
-the credential variable to exist, so set it to any value; the endpoint
-ignores it:
+No API key is needed for the default model config. `agents.json` points
+at a free, keyless OpenAI-compatible endpoint (Pollinations, model
+`openai` — served as gpt-oss-20b). Honest status: that default path is
+**not yet verified live** (this VM's egress proxy denied the SDK's POST;
+see `BUILDING_BLOCKS.md`) — the verified run below used the Gemini
+free-tier config. The SDK requires the credential variable to exist, so
+set it to any value; the endpoint ignores it:
 
 ```bash
 export OPENAI_COMPATIBLE_API_KEY=free
 ```
 
+## Tests (offline)
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+53 offline unit tests (no network, no key; the SDK/pydantic are stubbed
+when not installed) cover citation integrity (pages actually opened are
+cited before search results, and URLs embedded in model prose are
+stripped), the public-URL guard (literal, IDNA-lookalike, and
+DNS-resolving-to-private hosts), Bing result parsing (including
+dropping non-public and duplicate result URLs), non-text fetch
+refusal (PDF/binary bodies are never returned as gibberish or cited
+as read; gzipped HTML is decoded; hidden comment/noscript/template
+markup is not returned as page text), Indonesian source-list
+headings (Daftar Pustaka/Rujukan), IDNA-spelling citation dedupe,
+and brief parsing. They do not
+exercise a live
+model run — that is the verified run under "Current status" below.
+
 ## How it works
 
 - `brief_agent/tools.py` — two read-only tools, no keys, stdlib only:
   `search_web` (Bing HTML results) and `fetch_url` (plain HTTP GET).
+  `fetch_url` only fetches public http(s) URLs: localhost, `*.local`,
+  literal private/loopback/link-local/CGNAT IPs (including inet_aton
+  and IDNA-lookalike spellings), and hostnames that resolve to a
+  non-public address are refused, including via redirects. Citations
+  in the brief come only from URLs these tools actually returned
+  during that run, pages actually opened first — model-claimed
+  sources (including URLs embedded in the model's prose) are dropped,
+  so the brief can never cite a page no tool returned.
 - `brief_agent/agent.py` — the `Agent` wiring, the `Brief` output schema,
   and the Markdown/JSON artifact writer.
 - `main.py` — thin CLI: topic in, brief files out.
@@ -103,10 +134,9 @@ On this VM also set `NO_PROXY=localhost,127.0.0.1` **and**
 `no_proxy=localhost,127.0.0.1` — the default entries containing `[::1]`
 break httpx URL parsing (`Invalid port: ':1]'`).
 
-Next steps: the submission PR (the dedicated Hackathon #5 submission-repo
-URL has not been published yet). The repo is public at
+The repo is public at
 https://github.com/jekisihabudin/cortensor-openminion-agent and the
-1–5 min demo video is in `demo/demo-video.mp4`.
+demo video is in `demo/demo-video-en-narrated.mp4`.
 
 ## License
 
