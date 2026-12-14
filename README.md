@@ -20,7 +20,7 @@ GEMINI_API_KEY=... python main.py "Perkembangan Solana meme coin 2026" --config 
 
 ## Demo video
 
-[demo/demo-video-en-narrated.mp4](demo/demo-video-en-narrated.mp4) — 75.6 seconds, 1280×720, English narration with subtitles.
+[demo/demo-video-en-narrated.mp4](demo/demo-video-en-narrated.mp4) — 75.6 seconds, 854×480, English narration with subtitles.
 Shows the agent, the run command, and the verified brief with its sources.
 The video never shows an API key (the command is shown with
 `GEMINI_API_KEY=***`).
